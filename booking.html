@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="استمتع بأفضل خدمات رعاية الكلاب في هونغ كونغ مع لوفينج هومز نوفر باقات حجز متنوعة ومراقبة بالكاميرات على مدار الساعة لضمان راحة أليفك في بيئة فندقية راقية">
+
+<meta name="keywords" content="رعاية الكلاب هونغ كونغ فندق حيوانات أليفة في هونغ كونغ حجز فندق للكلاب أفضل مركز تدريب كلاب خدمات رعاية أليفة احترافية باقات حجز لوفينج هومز استضافة كلاب في هونغ كونغ فندق كلاب فخم ومراقب بالكاميرات Dog Boarding Hong Kong">
+
+<meta name="author" content="raghad ahmad abu sopeh">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking | Loving Homes 🐾</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="images/logo.jpg" />
+  <style>
+    .booking-layout { display: grid; grid-template-columns: 1fr 380px; gap: 40px; align-items: start; }
+    .booking-card { background: var(--white); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-deep); position: relative; }
+    .login-card { background: linear-gradient(135deg, var(--brown-deep), var(--brown-mid)); border-radius: var(--radius-lg); padding: 36px; color: var(--white); }
+    .login-card h3 { font-family: var(--font-display); font-size: 22px; margin-bottom: 8px; }
+    .login-card p { color: var(--cream-dark); font-size: 14px; margin-bottom: 24px; opacity: 0.85; }
+    .login-card .form-group label { color: var(--cream-dark); }
+    .login-card input { background: rgba(255,255,255,0.1); border-color: rgba(201,168,76,0.3); color: var(--white); }
+    .login-card input::placeholder { color: rgba(255,255,255,0.4); }
+    .login-card input:focus { border-color: var(--gold); background: rgba(255,255,255,0.15); }
+    .prev-booking { background: rgba(201,168,76,0.1); border: 1.5px solid var(--gold-dark); border-radius: var(--radius); padding: 20px; margin-top: 20px; }
+    .prev-booking h4 { font-family: var(--font-display); font-size: 16px; color: var(--gold-light); margin-bottom: 12px; }
+    .prev-booking-item { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 14px; margin-bottom: 10px; border: 1px solid rgba(201,168,76,0.2); }
+    .prev-booking-item .booking-id { font-size: 11px; color: var(--gold); letter-spacing: 2px; font-weight: 700; }
+    .prev-booking-item .booking-detail { font-size: 13px; color: var(--cream-dark); margin-top: 4px; }
+    .step-indicator { display: flex; gap: 0; margin-bottom: 32px; }
+    .step { flex: 1; text-align: center; position: relative; }
+    .step::after { content: ''; position: absolute; top: 14px; left: 50%; width: 100%; height: 2px; background: var(--cream-dark); z-index: 0; }
+    .step:last-child::after { display: none; }
+    .step-num { width: 30px; height: 30px; border-radius: 50%; background: var(--cream-dark); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: var(--text-light); margin: 0 auto 6px; position: relative; z-index: 1; transition: all 0.3s; }
+    .step.active .step-num { background: var(--gold); color: var(--brown-deep); }
+    .step.done .step-num { background: var(--accent-green); color: var(--white); }
+    .step-label { font-size: 10px; letter-spacing: 1px; color: var(--text-light); text-transform: uppercase; }
+    .step.active .step-label { color: var(--gold-dark); font-weight: 700; }
+    .booking-step { display: none; }
+    .booking-step.active { display: block; animation: fadeUp 0.4s ease; }
+    .summary-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--cream-dark); font-size: 14px; }
+    .summary-row:last-child { border-bottom: none; font-weight: 700; font-size: 16px; }
+    .summary-row .label { color: var(--text-mid); }
+    .summary-row .value { color: var(--brown-deep); font-weight: 600; }
+    .success-card { text-align: center; padding: 40px 20px; }
+    .success-card .success-icon { font-size: 64px; margin-bottom: 16px; }
+    .success-card h3 { font-family: var(--font-display); font-size: 28px; color: var(--brown-deep); margin-bottom: 10px; }
+    .success-card .booking-id-display { background: var(--brown-deep); color: var(--gold); padding: 12px 24px; border-radius: 8px; font-family: monospace; font-size: 18px; letter-spacing: 3px; display: inline-block; margin: 20px 0; }
+    @media (max-width: 900px) {
+      .booking-layout { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="index.html" class="nav-logo" aria-label="Loving Homes Home">
+            <img src="images/logo.jpg" alt="logo">
+    <div class="nav-logo-text">
+      <span class="brand">Loving Homes</span>
+      <span class="tagline">Dog Hotel · Hong Kong</span>
+    </div>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+    <li><a href="about.html" data-i18n="nav_about">About</a></li>
+    <li><a href="services.html" data-i18n="nav_services">Services</a></li>
+    <li><a href="packages.html" data-i18n="nav_packages">Packages</a></li>
+    <li><a href="booking.html" class="active" data-i18n="nav_booking">Booking</a></li>
+    <li><a href="store.html" data-i18n="nav_store">Store</a></li>
+    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+    <li><a href="booking.html" class="nav-cta" data-i18n="book_now">Book Now</a></li>
+  </ul>
+</nav>
+
+<main id="main-content">
+
+  <div class="page-hero">
+    <div class="section-badge">Reserve a Stay</div>
+    <h1>Make a <span>Booking</span></h1>
+    <p>Quick, easy, and secure booking. Your dog's luxury stay is just a few steps away.</p>
+  </div>
+
+  <section style="background:var(--cream)">
+    <div class="section-inner">
+      <div class="booking-layout">
+
+        <!-- BOOKING FORM -->
+        <div class="booking-card animate-on-scroll">
+
+          <!-- Step Indicator -->
+          <div class="step-indicator" role="tablist" aria-label="Booking steps">
+            <div class="step active" id="step-tab-1" role="tab" aria-selected="true">
+              <div class="step-num">1</div>
+              <div class="step-label">Your Info</div>
+            </div>
+            <div class="step" id="step-tab-2" role="tab" aria-selected="false">
+              <div class="step-num">2</div>
+              <div class="step-label">Your Dog</div>
+            </div>
+            <div class="step" id="step-tab-3" role="tab" aria-selected="false">
+              <div class="step-num">3</div>
+              <div class="step-label">Stay Details</div>
+            </div>
+            <div class="step" id="step-tab-4" role="tab" aria-selected="false">
+              <div class="step-num">4</div>
+              <div class="step-label">Confirm</div>
+            </div>
+          </div>
+
+          <!-- Step 1: Owner Info -->
+          <div class="booking-step active" id="step-1" role="tabpanel">
+            <h3 style="font-family:var(--font-display);font-size:22px;color:var(--brown-deep);margin-bottom:24px">Your Information</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="form-group">
+                <label for="owner-first">First Name *</label>
+                <input type="text" id="owner-first" required placeholder="e.g. Sarah" autocomplete="given-name" />
+                <div class="form-error" id="err-first">Please enter your first name</div>
+              </div>
+              <div class="form-group">
+                <label for="owner-last">Last Name *</label>
+                <input type="text" id="owner-last" required placeholder="e.g. Chan" autocomplete="family-name" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="owner-email">Email Address *</label>
+              <input type="email" id="owner-email" required placeholder="e.g. sarah@email.com" autocomplete="email" />
+              <div class="form-error" id="err-email">Please enter a valid email</div>
+            </div>
+            <div class="form-group">
+              <label for="owner-phone">Phone Number *</label>
+              <input type="tel" id="owner-phone" required placeholder="+852 1234 5678" autocomplete="tel" />
+            </div>
+            <div class="form-group">
+              <label for="owner-address">Address</label>
+              <input type="text" id="owner-address" placeholder="e.g. 12 Nathan Road, Kowloon" autocomplete="street-address" />
+            </div>
+            <button class="btn-primary" onclick="nextStep(1)" style="width:100%;margin-top:8px">Continue →</button>
+          </div>
+
+          <!-- Step 2: Dog Info -->
+          <div class="booking-step" id="step-2" role="tabpanel">
+            <h3 style="font-family:var(--font-display);font-size:22px;color:var(--brown-deep);margin-bottom:24px">About Your Dog</h3>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="form-group">
+                <label for="dog-name">Dog's Name *</label>
+                <input type="text" id="dog-name" required placeholder="e.g. Max" />
+                <div class="form-error" id="err-dogname">Please enter your dog's name</div>
+              </div>
+              <div class="form-group">
+                <label for="dog-breed">Breed *</label>
+                <input type="text" id="dog-breed" required placeholder="e.g. Golden Retriever" />
+              </div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="form-group">
+                <label for="dog-age">Age</label>
+                <input type="text" id="dog-age" placeholder="e.g. 3 years" />
+              </div>
+              <div class="form-group">
+                <label for="dog-weight">Weight (kg)</label>
+                <input type="number" id="dog-weight" min="0.5" max="80" placeholder="e.g. 15" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="dog-notes">Special Needs / Medical Notes</label>
+              <textarea id="dog-notes" placeholder="Any allergies, medications, behavioural notes, disabilities..."></textarea>
+            </div>
+            <div class="form-group">
+              <label for="dog-vaccinated">Vaccination Status</label>
+              <select id="dog-vaccinated">
+                <option value="">Select...</option>
+                <option value="up_to_date">Up to date ✓</option>
+                <option value="partial">Partially vaccinated</option>
+                <option value="due">Due for vaccination</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:12px">
+              <button class="btn-outline" onclick="prevStep(2)" style="flex:1">← Back</button>
+              <button class="btn-primary" onclick="nextStep(2)" style="flex:2">Continue →</button>
+            </div>
+          </div>
+
+          <!-- Step 3: Stay Details -->
+          <div class="booking-step" id="step-3" role="tabpanel">
+            <h3 style="font-family:var(--font-display);font-size:22px;color:var(--brown-deep);margin-bottom:24px">Stay Details</h3>
+            <div class="form-group">
+              <label for="pkg-select">Select Package *</label>
+              <select id="pkg-select" onchange="updateSummary()">
+                <option value="">Choose package...</option>
+                <option value="cozy" data-price="280">🌸 Cozy Stay – HK$280/night</option>
+                <option value="royal" data-price="580">👑 Royal Suite – HK$580/night</option>
+                <option value="presidential" data-price="980">💎 Presidential – HK$980/night</option>
+                <option value="daycare" data-price="180">☀️ Daycare – HK$180/day</option>
+                <option value="spa" data-price="380">🛁 Day Spa – HK$380</option>
+              </select>
+              <div class="form-error" id="err-pkg">Please select a package</div>
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+              <div class="form-group">
+                <label for="checkin">Check-in Date *</label>
+                <input type="date" id="checkin" required onchange="updateSummary()" />
+              </div>
+              <div class="form-group">
+                <label for="checkout">Check-out Date *</label>
+                <input type="date" id="checkout" required onchange="updateSummary()" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="addons">Add-ons (optional)</label>
+              <div id="addons" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:6px" role="group" aria-label="Select add-ons">
+                <label style="display:flex;align-items:center;gap:6px;background:var(--cream);padding:8px 14px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid var(--cream-dark)">
+                  <input type="checkbox" value="pickup" data-price="120" onchange="updateSummary()"> 🚗 Pickup (+HK$120)
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;background:var(--cream);padding:8px 14px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid var(--cream-dark)">
+                  <input type="checkbox" value="photo" data-price="80" onchange="updateSummary()"> 📷 Photo Pack (+HK$80)
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;background:var(--cream);padding:8px 14px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid var(--cream-dark)">
+                  <input type="checkbox" value="birthday" data-price="150" onchange="updateSummary()"> 🎂 Birthday (+HK$150)
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;background:var(--cream);padding:8px 14px;border-radius:20px;font-size:13px;cursor:pointer;border:1px solid var(--cream-dark)">
+                  <input type="checkbox" value="training" data-price="450" onchange="updateSummary()"> 🎯 Training (+HK$450)
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="special-requests">Special Requests</label>
+              <textarea id="special-requests" placeholder="Any specific requirements for your dog's stay..."></textarea>
+            </div>
+            <!-- Live summary -->
+            <div id="price-summary" style="background:var(--cream);border-radius:var(--radius);padding:20px;margin-bottom:20px;display:none">
+              <div class="summary-row"><span class="label">Package</span><span class="value" id="sum-pkg">—</span></div>
+              <div class="summary-row"><span class="label">Nights/Days</span><span class="value" id="sum-nights">—</span></div>
+              <div class="summary-row"><span class="label">Add-ons</span><span class="value" id="sum-addons">—</span></div>
+              <div class="summary-row"><span class="label" style="font-weight:700">Estimated Total</span><span class="value" id="sum-total" style="color:var(--gold-dark)">—</span></div>
+            </div>
+            <div style="display:flex;gap:12px">
+              <button class="btn-outline" onclick="prevStep(3)" style="flex:1">← Back</button>
+              <button class="btn-primary" onclick="nextStep(3)" style="flex:2">Continue →</button>
+            </div>
+          </div>
+
+          <!-- Step 4: Confirm (ADDED THIS MISSING SECTION) -->
+          <div class="booking-step" id="step-4" role="tabpanel">
+            <h3 style="font-family:var(--font-display);font-size:22px;color:var(--brown-deep);margin-bottom:24px">Confirm Booking</h3>
+            <div id="confirm-summary" style="background:var(--cream);border-radius:var(--radius);padding:24px;margin-bottom:24px">
+              <!-- Summary will be injected here -->
+            </div>
+            <div class="form-group" style="display:flex;align-items:center;gap:10px;margin-bottom:24px">
+              <input type="checkbox" id="terms-agree" style="width:18px;height:18px;cursor:pointer;">
+              <label for="terms-agree" style="font-size:14px;cursor:pointer;">I agree to the <a href="#" style="color:var(--gold-dark);text-decoration:underline;">terms and conditions</a></label>
+            </div>
+            <div style="display:flex;gap:12px">
+              <button class="btn-outline" onclick="prevStep(4)" style="flex:1">← Back</button>
+              <button class="btn-primary" onclick="submitBooking()" style="flex:2">Confirm & Pay →</button>
+            </div>
+          </div>
+
+          <!-- SUCCESS VIEW -->
+          <div id="success-view" class="success-card" style="display:none">
+            <div class="success-icon">🎉</div>
+            <h3 data-i18n="success_msg">Booking Confirmed!</h3>
+            <p style="color:var(--text-mid);font-size:15px" data-i18n="success_sub">Thank you for choosing Loving Homes. Your dog is going to have an amazing stay!</p>
+            <div class="booking-id-display" id="confirm-booking-id">LH-XXXXXX</div>
+            <p style="color:var(--text-light);font-size:13px" data-i18n="email_sent">A confirmation email has been sent to your address.</p>
+            <div style="margin-top:24px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+              <a href="index.html" class="btn-outline" data-i18n="back_home">← Back to Home</a>
+              <button class="btn-primary" onclick="resetBooking()" data-i18n="book_again">Make Another Booking</button>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- SIDEBAR: Login & Previous Bookings -->
+        <div class="sidebar">
+          <div class="login-card animate-on-scroll">
+            <h3>Returning Customer?</h3>
+            <p>Enter your email to auto-fill your details and view past bookings.</p>
+            <div class="form-group">
+              <label for="lookup-email">Email Address</label>
+              <input type="email" id="lookup-email" placeholder="your@email.com" />
+            </div>
+            <button class="btn-primary" onclick="lookupBookings()" style="width:100%">Find My Bookings</button>
+            
+            <img src="images/صورة.jpg" alt="logo" style="width:100%;border-radius:8px;margin-top:20px;">
+               
+
+            <!-- Previous Bookings Result -->
+            <div id="prev-bookings-result" style="display:none;margin-top:20px">
+              <div class="prev-booking">
+                <h4>📋 Your Previous Bookings</h4>
+                <div id="prev-bookings-list"></div>
+              </div>
+            </div>
+            <div id="no-bookings-msg" style="display:none;margin-top:16px;background:rgba(255,255,255,0.08);border-radius:8px;padding:14px;text-align:center">
+              <div style="font-size:24px;margin-bottom:8px">🐾</div>
+              <p style="font-size:13px;color:var(--cream-dark);opacity:0.8">No previous bookings found for this email. Make your first booking today!</p>
+            </div>
+          </div>
+
+          <!-- Trust Badges -->
+          <div style="background:var(--white);border-radius:var(--radius);padding:24px;margin-top:24px;box-shadow:0 2px 16px rgba(44,26,14,0.08)" class="animate-on-scroll">
+            <h4 style="font-size:12px;letter-spacing:2px;color:var(--text-light);text-transform:uppercase;margin-bottom:16px">Why Book With Us</h4>
+            <div style="display:flex;flex-direction:column;gap:12px">
+              <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-mid)"><span style="font-size:20px">✓</span> Free cancellation up to 48h before</div>
+              <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-mid)"><span style="font-size:20px">✓</span> No booking fees ever</div>
+              <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-mid)"><span style="font-size:20px">✓</span> 24/7 support via WhatsApp</div>
+              <div style="display:flex;align-items:center;gap:12px;font-size:14px;color:var(--text-mid)"><span style="font-size:20px">✓</span> Secure & encrypted data</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name">🐾 Loving Homes</div>
+        <p data-i18n="footer_tagline">Hong Kong's Premier Luxury Dog Hotel</p>
+        <div class="social-links" style="margin-top:20px"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">📷</a><a href="#" aria-label="WhatsApp">💬</a></div>
+      </div>
+      <div class="footer-col"><h4 data-i18n="footer_links">Quick Links</h4><ul>
+        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+        <li><a href="packages.html" data-i18n="nav_packages">Packages</a></li>
+        <li><a href="services.html" data-i18n="nav_services">Services</a></li>
+        <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+      </ul></div>
+      <div class="footer-col"><h4 data-i18n="footer_contact">Contact</h4><ul>
+        <li><a href="contact.html">📍 Wan Chai, HK</a></li>
+        <li><a href="tel:+85225551234">📞 +852 2555 1234</a></li>
+        <li><a href="mailto:hello@lovinghomes.hk">✉ hello@lovinghomes.hk</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Hours</h4><ul>
+        <li><a href="#">Mon–Fri: 8am–8pm</a></li>
+        <li><a href="#">Sat–Sun: 9am–6pm</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><p data-i18n="footer_rights">© 2026 Loving Homes. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+let currentStep = 1;
+const totalSteps = 4;
+
+// Helper functions if not present in main.js
+function genBookingId() {
+  return 'LH-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+}
+
+function saveBooking(booking) {
+  let bookings = JSON.parse(localStorage.getItem('lovingHomesBookings') || '[]');
+  bookings.push(booking);
+  localStorage.setItem('lovingHomesBookings', JSON.stringify(bookings));
+}
+
+function findBookingByEmail(email) {
+  let bookings = JSON.parse(localStorage.getItem('lovingHomesBookings') || '[]');
+  return bookings.filter(b => b.email && b.email.toLowerCase() === email.toLowerCase());
+}
+
+function showToast(msg) {
+  // Create toast element
+  let toast = document.getElementById('toast-msg');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'toast-msg';
+    toast.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#333;color:#fff;padding:12px 24px;border-radius:50px;z-index:9999;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,0.15)';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.style.display = 'block';
+  setTimeout(() => { toast.style.display = 'none'; }, 3000);
+}
+
+function initPageSpecific() {
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('checkin').min = today;
+  document.getElementById('checkout').min = today;
+}
+
+function setStep(step) {
+  for (let i = 1; i <= totalSteps; i++) {
+    const el = document.getElementById('step-' + i);
+    const tab = document.getElementById('step-tab-' + i);
+    el.classList.toggle('active', i === step);
+    tab.classList.remove('active', 'done');
+    if (i < step) tab.classList.add('done');
+    else if (i === step) tab.classList.add('active');
+    tab.setAttribute('aria-selected', i === step ? 'true' : 'false');
+  }
+  currentStep = step;
+}
+
+function nextStep(from) {
+  if (from === 1) {
+    const first = document.getElementById('owner-first').value.trim();
+    const email = document.getElementById('owner-email').value.trim();
+    const phone = document.getElementById('owner-phone').value.trim();
+    if (!first) { document.getElementById('err-first').classList.add('visible'); return; }
+    document.getElementById('err-first').classList.remove('visible');
+    if (!email || !email.includes('@')) { document.getElementById('err-email').classList.add('visible'); return; }
+    document.getElementById('err-email').classList.remove('visible');
+    if (!phone) { showToast('Please enter your phone number'); return; }
+  }
+  if (from === 2) {
+    const dogName = document.getElementById('dog-name').value.trim();
+    const breed = document.getElementById('dog-breed').value.trim();
+    if (!dogName) { document.getElementById('err-dogname').classList.add('visible'); return; }
+    document.getElementById('err-dogname').classList.remove('visible');
+    if (!breed) { showToast('Please enter your dog\'s breed'); return; }
+  }
+  if (from === 3) {
+    const pkg = document.getElementById('pkg-select').value;
+    const cin = document.getElementById('checkin').value;
+    const cout = document.getElementById('checkout').value;
+    if (!pkg) { document.getElementById('err-pkg').classList.add('visible'); return; }
+    document.getElementById('err-pkg').classList.remove('visible');
+    if (!cin) { showToast('Please select a check-in date'); return; }
+    if (!cout) { showToast('Please select a check-out date'); return; }
+    if (new Date(cout) <= new Date(cin)) { showToast('Check-out must be after check-in'); return; }
+    buildConfirmSummary();
+  }
+  setStep(from + 1);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function prevStep(from) { setStep(from - 1); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+
+function updateSummary() {
+  const pkgEl = document.getElementById('pkg-select');
+  const cin = document.getElementById('checkin').value;
+  const cout = document.getElementById('checkout').value;
+  if (!pkgEl.value || !cin || !cout) { document.getElementById('price-summary').style.display = 'none'; return; }
+  const pkgPrice = parseInt(pkgEl.options[pkgEl.selectedIndex].getAttribute('data-price')) || 0;
+  const pkgName = pkgEl.options[pkgEl.selectedIndex].text.split(' – ')[0];
+  const nights = Math.max(1, Math.round((new Date(cout) - new Date(cin)) / 86400000));
+  let addonsTotal = 0;
+  const addonNames = [];
+  document.querySelectorAll('#addons input[type=checkbox]:checked').forEach(cb => {
+    addonsTotal += parseInt(cb.getAttribute('data-price')) || 0;
+    addonNames.push(cb.value);
+  });
+  const total = pkgPrice * nights + addonsTotal;
+  document.getElementById('sum-pkg').textContent = pkgName + ' × HK$' + pkgPrice;
+  document.getElementById('sum-nights').textContent = nights + ' night(s)';
+  document.getElementById('sum-addons').textContent = addonNames.length ? addonNames.join(', ') + ' (+HK$' + addonsTotal + ')' : 'None';
+  document.getElementById('sum-total').textContent = 'HK$' + total.toLocaleString();
+  document.getElementById('price-summary').style.display = 'block';
+}
+
+function buildConfirmSummary() {
+  const first = document.getElementById('owner-first').value;
+  const last = document.getElementById('owner-last').value;
+  const email = document.getElementById('owner-email').value;
+  const phone = document.getElementById('owner-phone').value;
+  const dogName = document.getElementById('dog-name').value;
+  const breed = document.getElementById('dog-breed').value;
+  const pkgEl = document.getElementById('pkg-select');
+  const pkgName = pkgEl.options[pkgEl.selectedIndex]?.text || '';
+  const cin = document.getElementById('checkin').value;
+  const cout = document.getElementById('checkout').value;
+  const nights = Math.max(1, Math.round((new Date(cout) - new Date(cin)) / 86400000));
+  const pkgPrice = parseInt(pkgEl.options[pkgEl.selectedIndex]?.getAttribute('data-price')) || 0;
+  let addonsTotal = 0;
+  document.querySelectorAll('#addons input[type=checkbox]:checked').forEach(cb => addonsTotal += parseInt(cb.getAttribute('data-price')) || 0);
+  const total = pkgPrice * nights + addonsTotal;
+  document.getElementById('confirm-summary').innerHTML = `
+    <div class="summary-row"><span class="label">Guest</span><span class="value">${first} ${last}</span></div>
+    <div class="summary-row"><span class="label">Email</span><span class="value">${email}</span></div>
+    <div class="summary-row"><span class="label">Phone</span><span class="value">${phone}</span></div>
+    <div class="summary-row"><span class="label">Dog</span><span class="value">${dogName} (${breed})</span></div>
+    <div class="summary-row"><span class="label">Package</span><span class="value">${pkgName.split(' – ')[0]}</span></div>
+    <div class="summary-row"><span class="label">Check-in</span><span class="value">${cin}</span></div>
+    <div class="summary-row"><span class="label">Check-out</span><span class="value">${cout} (${nights} nights)</span></div>
+    <div class="summary-row"><span class="label" style="font-weight:700">Total</span><span class="value" style="color:var(--gold-dark);font-size:20px">HK$${total.toLocaleString()}</span></div>
+  `;
+}
+
+function submitBooking() {
+  if (!document.getElementById('terms-agree').checked) {
+    showToast('Please agree to the terms and conditions');
+    return;
+  }
+  const id = genBookingId();
+  const pkgEl = document.getElementById('pkg-select');
+  const cin = document.getElementById('checkin').value;
+  const cout = document.getElementById('checkout').value;
+  const nights = Math.max(1, Math.round((new Date(cout) - new Date(cin)) / 86400000));
+  const pkgPrice = parseInt(pkgEl.options[pkgEl.selectedIndex]?.getAttribute('data-price')) || 0;
+  let addonsTotal = 0;
+  document.querySelectorAll('#addons input[type=checkbox]:checked').forEach(cb => addonsTotal += parseInt(cb.getAttribute('data-price')) || 0);
+  const total = pkgPrice * nights + addonsTotal;
+
+  const booking = {
+    id,
+    email: document.getElementById('owner-email').value,
+    name: document.getElementById('owner-first').value + ' ' + document.getElementById('owner-last').value,
+    phone: document.getElementById('owner-phone').value,
+    dog: document.getElementById('dog-name').value,
+    breed: document.getElementById('dog-breed').value,
+    package: pkgEl.options[pkgEl.selectedIndex]?.text.split(' – ')[0] || '',
+    checkin: cin,
+    checkout: cout,
+    nights,
+    total: 'HK$' + total.toLocaleString(),
+    date: new Date().toLocaleDateString('en-HK'),
+  };
+  
+  saveBooking(booking);
+  document.getElementById('confirm-booking-id').textContent = id;
+  
+  // Hide steps, show success
+  document.querySelector('.booking-step.active').classList.remove('active'); 
+  document.getElementById('success-view').style.display = 'block';
+  
+  // Mark all steps done
+  for (let i = 1; i <= 4; i++) {
+    document.getElementById('step-tab-' + i).classList.remove('active');
+    document.getElementById('step-tab-' + i).classList.add('done');
+  }
+}
+
+function resetBooking() {
+  document.querySelectorAll('input, select, textarea').forEach(el => { if(el.id !== 'lookup-email') el.value = ''; });
+  document.querySelectorAll('input[type=checkbox]').forEach(el => el.checked = false);
+  document.getElementById('price-summary').style.display = 'none';
+  document.getElementById('success-view').style.display = 'none';
+  setStep(1);
+}
+
+function lookupBookings() {
+  const email = document.getElementById('lookup-email').value.trim();
+  if (!email || !email.includes('@')) { showToast('Please enter a valid email address'); return; }
+  const bookings = findBookingByEmail(email);
+  const resultDiv = document.getElementById('prev-bookings-result');
+  const noMsg = document.getElementById('no-bookings-msg');
+  const listDiv = document.getElementById('prev-bookings-list');
+  if (bookings.length === 0) {
+    resultDiv.style.display = 'none';
+    noMsg.style.display = 'block';
+    return;
+  }
+  noMsg.style.display = 'none';
+  resultDiv.style.display = 'block';
+  listDiv.innerHTML = bookings.map(b => `
+    <div class="prev-booking-item">
+      <div class="booking-id">${b.id}</div>
+      <div class="booking-detail"><strong>${b.dog}</strong> (${b.breed})</div>
+      <div class="booking-detail">📦 ${b.package}</div>
+      <div class="booking-detail">📅 ${b.checkin} → ${b.checkout}</div>
+      <div class="booking-detail">💰 ${b.total}</div>
+      <div class="booking-detail" style="opacity:0.7;font-size:11px">Booked on ${b.date}</div>
+    </div>
+  `).join('');
+  // Auto-fill owner info
+  const latest = bookings[bookings.length - 1];
+  const nameParts = latest.name.split(' ');
+  document.getElementById('owner-first').value = nameParts[0] || '';
+  document.getElementById('owner-last').value = nameParts.slice(1).join(' ') || '';
+  document.getElementById('owner-email').value = latest.email;
+  document.getElementById('owner-phone').value = latest.phone || '';
+  document.getElementById('dog-name').value = latest.dog || '';
+  document.getElementById('dog-breed').value = latest.breed || '';
+  showToast('✓ Welcome back! Your info has been pre-filled.');
+}
+</script>
+<div class="zoom-controls">
+  <button class="zoom-btn" onclick="changeZoom(0.1)">+</button>
+  <button class="zoom-btn" onclick="changeZoom(-0.1)">-</button>
+</div>
+
+<script>
+  let currentZoom = 1;
+  function changeZoom(step) {
+    currentZoom += step;
+    if (currentZoom < 0.8) currentZoom = 0.8;
+    if (currentZoom > 1.5) currentZoom = 1.5;
+    document.body.style.zoom = currentZoom;
+  }
+</script>
+</body>
+</html>

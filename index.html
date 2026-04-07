@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Loving Homes – Hong Kong's Premier Luxury Dog Hotel. 10 years of expert pet care." />
+  <meta name="description" content="استمتع بأفضل خدمات رعاية الكلاب في هونغ كونغ مع لوفينج هومز نوفر باقات حجز متنوعة ومراقبة بالكاميرات على مدار الساعة لضمان راحة أليفك في بيئة فندقية راقية">
+
+<meta name="keywords" content="رعاية الكلاب هونغ كونغ فندق حيوانات أليفة في هونغ كونغ حجز فندق للكلاب أفضل مركز تدريب كلاب خدمات رعاية أليفة احترافية باقات حجز لوفينج هومز استضافة كلاب في هونغ كونغ فندق كلاب فخم ومراقب بالكاميرات Dog Boarding Hong Kong">
+
+<meta name="author" content="raghad ahmad abu sopeh">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Loving Homes 🐾 | Luxury Dog Hotel – Hong Kong</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/svg+xml" href="images/logo.jpg" />
+  
+  <style>
+    /* --- تنسيقات صور قسم "لماذا نحن" (WHY US) --- */
+    .card-emoji {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0 auto 25px auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background-color: var(--white);
+      padding: 5px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+      border: 2px solid rgba(230, 185, 77, 0.2); 
+      transition: all 0.3s ease;
+      overflow: hidden;
+    }
+
+    .card-emoji img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* ملء الدائرة بالكامل */
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover .card-emoji {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px rgba(230, 185, 77, 0.15);
+      border-color: rgba(230, 185, 77, 0.5);
+    }
+
+    .card:hover .card-emoji img {
+      transform: scale(1.1);
+    }
+
+    /* --- تنسيقات صور "العملاء" في التقييمات (TESTIMONIALS) --- */
+    .testimonial-avatar {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: var(--shadow-sm);
+      margin-right: 15px;
+      flex-shrink: 0;
+      background-color: var(--cream);
+    }
+
+    .testimonial-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* لضمان ظهور الوجه بشكل صحيح */
+      transition: transform 0.3s ease;
+    }
+
+    .testimonial-card:hover .testimonial-avatar img {
+      transform: scale(1.15);
+    }
+
+    .testimonial-author {
+      display: flex;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    /* --- تنسيقات الأنيميشن --- */
+    @keyframes float1 {
+      0%,100% { transform: translateY(0) rotate(0deg); }
+      50% { transform: translateY(-20px) rotate(10deg); }
+    }
+  </style>
+</head>
+<body>
+
+  <h1 id="title">مرحبا في فندق الكلاب </h1>
+<p id="description">أفضل مكان لرعاية الكلاب</p>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<nav id="navbar" role="navigation" aria-label="Main navigation">
+  <a href="index.html" class="nav-logo" aria-label="Loving Homes Home">
+    <img src="images/logo.jpg" alt="logo">
+    <div class="nav-logo-text">
+      <div class="language-controls">
+  <button onclick="setLanguage('ar')">العربية</button>
+  <button onclick="setLanguage('en')">English</button>
+</div>
+      <span class="brand">Loving Homes</span>
+      <span class="tagline">Dog Hotel · Hong Kong</span>
+    </div>
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="index.html" class="active" data-i18n="nav_home">Home</a></li>
+    <li><a href="about.html" data-i18n="nav_about">About</a></li>
+    <li><a href="services.html" data-i18n="nav_services">Services</a></li>
+    <li><a href="packages.html" data-i18n="nav_packages">Packages</a></li>
+    <li><a href="booking.html" data-i18n="nav_booking">Booking</a></li>
+    <li><a href="store.html" data-i18n="nav_store">Store</a></li>
+    <li><a href="contact.html" data-i18n="nav_contact">Contact</a></li>
+    <li><a href="booking.html" class="nav-cta" data-i18n="book_now">Book Now</a></li>
+  </ul>
+</nav>
+
+<main id="main-content">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-bg-pattern" aria-hidden="true"></div>
+    <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;overflow:hidden">
+      <span style="position:absolute;top:15%;left:8%;font-size:48px;opacity:0.06;animation:float1 6s ease-in-out infinite">🐾</span>
+      <span style="position:absolute;top:60%;left:5%;font-size:32px;opacity:0.05;animation:float1 8s ease-in-out infinite reverse">🐾</span>
+      <span style="position:absolute;top:20%;right:7%;font-size:40px;opacity:0.06;animation:float1 7s ease-in-out infinite 1s">🐾</span>
+      <span style="position:absolute;bottom:20%;right:10%;font-size:36px;opacity:0.05;animation:float1 9s ease-in-out infinite 2s">🐾</span>
+    </div>
+    <div class="hero-content animate-up">
+      <div class="hero-badge" aria-label="10 Years of Excellence">✦ 10 Years of Excellence in Hong Kong ✦</div>
+      <h1 id="hero-title">Where Every Dog<br><span>Feels at Home</span></h1>
+      <p>Hong Kong's most trusted luxury dog hotel — where your beloved companion receives five-star care, love, and attention 24 hours a day.</p>
+      <div class="hero-btns">
+        <a href="booking.html" class="btn-primary" data-i18n="book_now">Book Now</a>
+        <a href="about.html" class="btn-outline" data-i18n="learn_more">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stats-grid">
+      <div class="animate-on-scroll">
+        <div class="stat-num">10+</div>
+        <div class="stat-label" data-en="Years Experience" data-ar="سنوات خبرة">Years Experience</div>
+      </div>
+      <div class="animate-on-scroll">
+        <div class="stat-num">5,000+</div>
+        <div class="stat-label" data-en="Happy Dogs" data-ar="كلب سعيد">Happy Dogs</div>
+      </div>
+      <div class="animate-on-scroll">
+        <div class="stat-num">98%</div>
+        <div class="stat-label" data-en="Client Satisfaction" data-ar="رضا العملاء">Client Satisfaction</div>
+      </div>
+      <div class="animate-on-scroll">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label" data-en="Professional Care" data-ar="رعاية احترافية">Professional Care</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- قسم لماذا نحن مع الصور الدائرية -->
+  <section aria-labelledby="why-title" style="background:var(--white)">
+    <div class="section-inner">
+      <div class="animate-on-scroll">
+        <div class="section-badge">Why Choose Us</div>
+        <h2 class="section-title" id="why-title">More Than Just a Hotel —<br><span>A Second Home</span></h2>
+        <div class="gold-divider"></div>
+        <p class="section-sub">With over a decade of experience in Hong Kong, Loving Homes has set the standard for premium dog care in Asia.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card animate-on-scroll">
+          <span class="card-emoji"><img src="images/اجنحة فاخرة.jpg" alt="Luxury Suites"></span>
+          <div class="card-body">
+            <h3 class="card-title">Luxury Suites</h3>
+            <p class="card-text">Private, climate-controlled suites with plush bedding, live cameras, and individual attention.</p>
+          </div>
+        </div>
+        <div class="card animate-on-scroll">
+          <span class="card-emoji"><img src="images/طبيب بيطري.jpg" alt="Vet On-Call"></span>
+          <div class="card-body">
+            <h3 class="card-title">Vet On-Call 24/7</h3>
+            <p class="card-text">Our certified veterinary team is available around the clock to ensure your pet's health.</p>
+          </div>
+        </div>
+        <div class="card animate-on-scroll">
+          <span class="card-emoji"><img src="images/تغذية.jpg" alt="Gourmet Nutrition"></span>
+          <div class="card-body">
+            <h3 class="card-title">Gourmet Nutrition</h3>
+            <p class="card-text">Customized meal plans prepared by our in-house pet nutritionist using organic ingredients.</p>
+          </div>
+        </div>
+        <div class="card animate-on-scroll">
+          <span class="card-emoji"><img src="images/التدريب السلوكي.jpg" alt="Behavioural Training"></span>
+          <div class="card-body">
+            <h3 class="card-title">Behavioural Training</h3>
+            <p class="card-text">Certified trainers work with your dog using positive reinforcement techniques.</p>
+          </div>
+        </div>
+        <div class="card animate-on-scroll">
+          <span class="card-emoji"><img src="images/الوصول المباشر للكميرا.jpg" alt="Live Camera"></span>
+          <div class="card-body">
+            <h3 class="card-title">Live Camera Access</h3>
+            <p class="card-text">Watch your dog anytime via our secure parent app — real-time updates and daily reports.</p>
+          </div>
+        </div>
+        <div class="card animate-on-scroll">
+          <span class="card-emoji"><img src="images/خدمة توصيل واستلام.jpg" alt="Pickup & Drop-off"></span>
+          <div class="card-body">
+            <h3 class="card-title">Pickup & Drop-off</h3>
+            <p class="card-text">Complimentary luxury transport service across Hong Kong Island and Kowloon.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- قسم التقييمات مع صور العملاء -->
+  <section aria-labelledby="reviews-title" style="background:var(--white)">
+    <div class="section-inner">
+      <div class="animate-on-scroll" style="text-align:center;margin-bottom:48px">
+        <div class="section-badge">Reviews</div>
+        <h2 class="section-title" id="reviews-title">What <span>Pet Parents</span> Say</h2>
+        <div class="gold-divider" style="margin:16px auto"></div>
+      </div>
+      <div class="grid-3">
+        <article class="testimonial-card animate-on-scroll">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Max has stayed at Loving Homes 8 times. He literally runs in when we arrive! The staff knows every detail about him."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="images/سارة تشين.jpg" alt="Sarah Chen"></div>
+            <div>
+              <div class="testimonial-name">Sarah Chen</div>
+              <div class="testimonial-loc">Central, HK</div>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card animate-on-scroll">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The live camera feature is a lifesaver for anxious owners like me. I could see Biscuit playing all day. Exceptional service!"</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="images/ديفيد ليونغ.jpg" alt="David Leung"></div>
+            <div>
+              <div class="testimonial-name">David Leung</div>
+              <div class="testimonial-loc">Kowloon Tong, HK</div>
+            </div>
+          </div>
+        </article>
+        <article class="testimonial-card animate-on-scroll">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"As someone with a disability, I appreciated how accessible their facilities are. Ramps, wide doors, and amazing support."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar"><img src="images/عائشة رحمن.jpg" alt="Aisha Rahman"></div>
+            <div>
+              <div class="testimonial-name">Aisha Rahman</div>
+              <div class="testimonial-loc">Wan Chai, HK</div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer role="contentinfo">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-name">🐾 Loving Homes</div>
+        <p data-i18n="footer_tagline">Hong Kong's Premier Luxury Dog Hotel</p>
+        <p style="margin-top:10px;font-size:13px;opacity:0.6">📍 28 Johnston Road, Wan Chai, Hong Kong</p>
+        <div class="social-links" style="margin-top:20px"><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="Instagram">📷</a><a href="#" aria-label="WhatsApp">💬</a></div>
+      </div>
+      <div class="footer-col"><h4 data-i18n="footer_links">Quick Links</h4><ul>
+        <li><a href="index.html" data-i18n="nav_home">Home</a></li>
+        <li><a href="about.html" data-i18n="nav_about">About</a></li>
+        <li><a href="services.html" data-i18n="nav_services">Services</a></li>
+        <li><a href="packages.html" data-i18n="nav_packages">Packages</a></li>
+      </ul></div>
+      <div class="footer-col"><h4 data-i18n="footer_contact">Contact</h4><ul>
+        <li><a href="contact.html">📍 Wan Chai, HK</a></li>
+        <li><a href="tel:+85225551234">📞 +852 2555 1234</a></li>
+        <li><a href="mailto:hello@lovinghomes.hk">✉ hello@lovinghomes.hk</a></li>
+      </ul></div>
+      <div class="footer-col"><h4>Hours</h4><ul>
+        <li><a href="#">Mon–Fri: 8am–8pm</a></li>
+        <li><a href="#">Sat–Sun: 9am–6pm</a></li>
+        <li><a href="#">Pickup: 24/7</a></li>
+      </ul></div>
+    </div>
+    <div class="footer-bottom"><p data-i18n="footer_rights">© 2026 Loving Homes. All rights reserved.</p></div>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+<div class="zoom-controls">
+  <button class="zoom-btn" onclick="changeZoom(0.1)">+</button>
+  <button class="zoom-btn" onclick="changeZoom(-0.1)">-</button>
+</div>
+
+<script>
+  let currentZoom = 1;
+  function changeZoom(step) {
+    currentZoom += step;
+    // حدود التكبير عشان ما تخرب الصفحة (بين 0.8 و 1.5)
+    if (currentZoom < 0.8) currentZoom = 0.8;
+    if (currentZoom > 1.5) currentZoom = 1.5;
+    document.body.style.zoom = currentZoom;
+  }
+</script>
+</body>
+</html>
